@@ -6,24 +6,60 @@ html {
   scroll-behavior: smooth;
 }
 
-body {
-  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+/* === 装饰性网格线背景 === */
+.bg-grid {
+  background-image:
+    linear-gradient(rgba(76, 110, 245, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(76, 110, 245, 0.04) 1px, transparent 1px);
+  background-size: 60px 60px;
 }
 
-/* 各区块淡入动效 */
+/* === 渐变装饰分割线 === */
+.divider-gradient {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(76, 110, 245, 0.2) 30%,
+    rgba(76, 110, 245, 0.4) 50%,
+    rgba(76, 110, 245, 0.2) 70%,
+    transparent 100%
+  );
+}
+
+/* === 滚动淡入动效（stagger 通过 animation-delay 控制） === */
 .reveal {
   opacity: 0;
-  transform: translateY(24px);
-  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
 }
 
 .reveal.visible {
-  opacity: 1;
-  transform: translateY(0);
+  animation: fadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-/* 导航栏毛玻璃 */
+/* === 导航栏毛玻璃 === */
 .nav-glass {
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+}
+
+/* === 卡片悬停光效 === */
+.card-glow {
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+.card-glow:hover {
+  box-shadow:
+    0 4px 24px -4px rgba(76, 110, 245, 0.08),
+    0 8px 40px -8px rgba(76, 110, 245, 0.06);
+  transform: translateY(-2px);
+}
+
+/* === 表单焦点光晕 === */
+.input-glow:focus {
+  box-shadow: 0 0 0 3px rgba(76, 110, 245, 0.12), 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+/* === 选中文字色 === */
+::selection {
+  background: rgba(76, 110, 245, 0.15);
+  color: #364fc7;
 }

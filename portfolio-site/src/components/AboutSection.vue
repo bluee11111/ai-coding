@@ -1,26 +1,46 @@
 <template>
-  <section id="about" class="py-24 bg-gray-50">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="reveal mb-12">
-        <p class="text-sm font-medium text-primary-600 tracking-wide mb-2">关于我</p>
-        <h2 class="text-3xl sm:text-4xl font-bold text-gray-900">{{ title }}</h2>
+  <section id="about" class="py-28 sm:py-32 bg-neutral-50 relative overflow-hidden">
+    <!-- 背景图案 -->
+    <div class="absolute inset-0 bg-grid pointer-events-none opacity-60" />
+
+    <div class="relative max-w-6xl mx-auto px-6 sm:px-8 lg:px-12">
+      <!-- 标题 -->
+      <div class="reveal max-w-2xl mb-16">
+        <p class="text-xs font-semibold text-brand-600 tracking-[0.2em] uppercase mb-4">About</p>
+        <h2 class="font-display text-4xl sm:text-5xl text-neutral-900 tracking-tight leading-tight">
+          {{ title }}
+        </h2>
       </div>
 
-      <div class="grid md:grid-cols-5 gap-12">
-        <!-- 文字介绍 -->
-        <div class="md:col-span-3 space-y-5 text-gray-600 leading-relaxed reveal">
-          <p v-for="(p, i) in paragraphs" :key="i">{{ p }}</p>
+      <div class="grid lg:grid-cols-5 gap-16">
+        <!-- 文字 -->
+        <div class="lg:col-span-3 space-y-6 reveal" style="animation-delay: 100ms">
+          <div class="space-y-5">
+            <p
+              v-for="(p, i) in paragraphs"
+              :key="i"
+              class="text-base sm:text-lg text-neutral-600 leading-relaxed"
+            >
+              {{ p }}
+            </p>
+          </div>
+          <div class="divider-gradient mt-8" />
         </div>
 
         <!-- 数据指标 -->
-        <div class="md:col-span-2 grid grid-cols-2 gap-4 reveal">
+        <div class="lg:col-span-2 grid grid-cols-2 gap-4 reveal" style="animation-delay: 200ms">
           <div
-            v-for="stat in stats"
+            v-for="(stat, idx) in stats"
             :key="stat.label"
-            class="bg-white rounded-lg border border-gray-100 p-5 text-center hover:shadow-md transition-shadow"
+            class="group bg-white border border-neutral-100 rounded-xl p-6 text-center card-glow"
+            :style="{ animationDelay: `${250 + idx * 75}ms` }"
           >
-            <div class="text-2xl font-bold text-primary-600 mb-1">{{ stat.value }}</div>
-            <div class="text-xs text-gray-500">{{ stat.label }}</div>
+            <div class="font-display text-3xl sm:text-4xl text-brand-700 mb-2 tracking-tight">
+              {{ stat.value }}
+            </div>
+            <div class="text-xs sm:text-sm text-neutral-400 font-medium tracking-wide">
+              {{ stat.label }}
+            </div>
           </div>
         </div>
       </div>

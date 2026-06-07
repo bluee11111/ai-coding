@@ -1,31 +1,54 @@
 <template>
-  <section id="ai-workflow" class="py-24 bg-white">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="reveal mb-12">
-        <p class="text-sm font-medium text-primary-600 tracking-wide mb-2">AI 协作</p>
-        <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">我如何借助 AI 实现全栈开发</h2>
-        <p class="text-gray-500 max-w-2xl">
+  <section id="ai-workflow" class="py-28 sm:py-32 bg-white relative overflow-hidden">
+    <div class="absolute inset-0 bg-grid pointer-events-none" />
+
+    <div class="relative max-w-6xl mx-auto px-6 sm:px-8 lg:px-12">
+      <div class="reveal max-w-2xl mb-16">
+        <p class="text-xs font-semibold text-brand-600 tracking-[0.2em] uppercase mb-4">AI Workflow</p>
+        <h2 class="font-display text-4xl sm:text-5xl text-neutral-900 tracking-tight leading-tight mb-4">
+          我如何借助 AI 实现全栈开发
+        </h2>
+        <p class="text-neutral-500 text-lg leading-relaxed">
           以后端能力为根基，AI 工具补齐前端和 DevOps 短板。以下是我在本次作品集网站开发中的真实协作流程。
         </p>
       </div>
 
-      <div class="space-y-8">
-        <div
-          v-for="(step, i) in workflowSteps"
-          :key="i"
-          class="reveal flex flex-col sm:flex-row gap-6 bg-gray-50 border border-gray-100 rounded-lg p-6 hover:shadow-sm transition-shadow"
-        >
-          <div class="flex-shrink-0">
-            <div class="w-12 h-12 bg-primary-600 text-white rounded-lg flex items-center justify-center text-lg font-bold">
-              {{ i + 1 }}
+      <!-- 时间线 -->
+      <div class="relative">
+        <!-- 垂直连接线 -->
+        <div class="absolute left-6 top-0 bottom-0 w-px bg-gradient-to-b from-brand-200 via-brand-100 to-transparent hidden sm:block" />
+
+        <div class="space-y-6">
+          <div
+            v-for="(step, i) in workflowSteps"
+            :key="i"
+            class="reveal relative flex flex-col sm:flex-row gap-5 sm:gap-8"
+            :style="{ animationDelay: `${i * 120}ms` }"
+          >
+            <!-- 时间线节点 -->
+            <div class="hidden sm:flex flex-shrink-0 relative z-10">
+              <div class="w-12 h-12 bg-white border-2 border-brand-200 rounded-xl flex items-center justify-center font-display text-brand-600 text-lg shadow-sm">
+                {{ i + 1 }}
+              </div>
             </div>
-          </div>
-          <div class="flex-1">
-            <h3 class="text-lg font-semibold text-gray-900 mb-2">
-              {{ step.title }}
-              <span class="text-sm font-normal text-primary-600 ml-2">{{ step.aiNote }}</span>
-            </h3>
-            <p class="text-gray-600 leading-relaxed">{{ step.description }}</p>
+
+            <!-- 移动端数字 -->
+            <div class="sm:hidden flex-shrink-0">
+              <div class="w-10 h-10 bg-brand-600 text-white rounded-lg flex items-center justify-center font-bold text-sm">
+                {{ i + 1 }}
+              </div>
+            </div>
+
+            <!-- 内容卡片 -->
+            <div class="flex-1 bg-neutral-50 border border-neutral-100 rounded-xl p-6 card-glow">
+              <h3 class="text-base font-semibold text-neutral-800 mb-1.5">
+                {{ step.title }}
+              </h3>
+              <span class="inline-block text-xs font-medium text-brand-500 bg-brand-50 px-2 py-0.5 rounded-md mb-3">
+                {{ step.aiNote }}
+              </span>
+              <p class="text-neutral-600 text-sm leading-relaxed">{{ step.description }}</p>
+            </div>
           </div>
         </div>
       </div>
