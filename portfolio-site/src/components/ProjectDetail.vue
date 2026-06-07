@@ -21,12 +21,6 @@
             <p class="text-neutral-600 leading-relaxed">{{ overview }}</p>
           </div>
 
-          <!-- 架构图 -->
-          <div v-if="architecture" class="reveal bg-white border border-neutral-100 rounded-xl p-7 card-glow overflow-hidden" style="animation-delay: 150ms">
-            <h3 class="text-sm font-semibold text-neutral-800 uppercase tracking-wide mb-4">系统架构</h3>
-            <pre class="text-xs sm:text-sm text-neutral-600 leading-relaxed font-mono bg-neutral-50 rounded-lg p-5 overflow-x-auto border border-neutral-100">{{ architecture }}</pre>
-          </div>
-
           <!-- 技术亮点 -->
           <div class="reveal bg-white border border-neutral-100 rounded-xl p-7 card-glow" style="animation-delay: 200ms">
             <h3 class="text-sm font-semibold text-neutral-800 uppercase tracking-wide mb-5">技术亮点</h3>
@@ -95,7 +89,6 @@ defineProps({
   title: { type: String, required: true },
   stack: { type: String, required: true },
   overview: { type: String, required: true },
-  architecture: { type: String, default: '' },
   highlights: { type: Array, default: () => [] },
   results: { type: Array, default: () => [] },
   links: { type: Array, default: () => [] },

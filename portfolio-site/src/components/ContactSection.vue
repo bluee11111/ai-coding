@@ -84,25 +84,50 @@
                 placeholder="至少 10 个字..."
               ></textarea>
             </div>
+            <!-- idle 状态：提交按钮 -->
             <button
+              v-if="!sent"
               type="submit"
-              :disabled="submitting"
+              :disabled="sending"
               class="w-full py-3.5 bg-brand-700 text-white text-sm font-semibold rounded-lg hover:bg-brand-800 disabled:opacity-40 disabled:cursor-not-allowed transition-all shadow-sm hover:shadow-md active:scale-[0.99]"
             >
-              {{ submitting ? '发送中...' : '发送消息' }}
+              {{ sending ? '准备中...' : '发送消息' }}
             </button>
+
+            <!-- sent 状态：成功卡片 -->
             <Transition
-              enter-active-class="transition-all duration-300 ease-out"
-              enter-from-class="opacity-0 -translate-y-1"
-              enter-to-class="opacity-100 translate-y-0"
+              enter-active-class="transition-all duration-400 ease-out"
+              enter-from-class="opacity-0 scale-95"
+              enter-to-class="opacity-100 scale-100"
             >
-              <p
-                v-if="resultMessage"
-                class="text-sm text-center font-medium"
-                :class="resultError ? 'text-red-500' : 'text-emerald-600'"
-              >
-                {{ resultMessage }}
-              </p>
+              <div v-if="sent" class="bg-brand-50 border border-brand-100 rounded-xl p-6 text-center space-y-4">
+                <div class="flex justify-center">
+                  <span class="w-12 h-12 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center">
+                    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                    </svg>
+                  </span>
+                </div>
+                <p class="text-sm font-semibold text-neutral-800">消息已准备好</p>
+                <div class="space-y-2.5">
+                  <button
+                    @click="openMail"
+                    class="w-full py-3 bg-brand-700 text-white text-sm font-semibold rounded-lg hover:bg-brand-800 transition-all shadow-sm"
+                  >
+                    打开邮箱发送
+                  </button>
+                  <button
+                    @click="copyMessage"
+                    class="w-full py-3 border border-brand-200 text-brand-700 text-sm font-medium rounded-lg hover:bg-brand-50 transition-all"
+                  >
+                    {{ copied ? '✓ 已复制到剪贴板' : '复制消息内容' }}
+                  </button>
+                </div>
+                <p class="text-xs text-neutral-400 leading-relaxed">
+                  如邮箱客户端未打开，请点击「复制消息内容」后手动发送至
+                  <span class="text-neutral-500 font-medium">{{ email }}</span>
+                </p>
+              </div>
             </Transition>
           </form>
         </div>
@@ -114,41 +139,48 @@
 <script setup>
 import { ref, reactive } from 'vue'
 
-defineProps({
-  email: { type: String, default: 'limin@example.com' },
+const props = defineProps({
+  email: { type: String, default: '1436410010@qq.com' },
   github: { type: String, default: '' },
 })
 
 const form = reactive({ name: '', email: '', message: '' })
-const submitting = ref(false)
-const resultMessage = ref('')
-const resultError = ref(false)
+const sending = ref(false)
+const sent = ref(false)
+const copied = ref(false)
 
-async function handleSubmit() {
-  submitting.value = true
-  resultMessage.value = ''
+function openMail() {
+  const subject = `来自 ${form.name} 的联系`
+  const body = `${form.message}\n\n---\n发件人: ${form.name}\n邮箱: ${form.email}`
+  const mailto = `mailto:${props.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+  window.open(mailto, '_blank')
+}
+
+async function copyMessage() {
+  const text = `${form.message}\n\n---\n发件人: ${form.name}\n邮箱: ${form.email}`
   try {
-    const res = await fetch('/api/contact', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(form),
-    })
-    const data = await res.json()
-    if (!res.ok) {
-      resultError.value = true
-      resultMessage.value = data.error || '发送失败'
-    } else {
-      resultError.value = false
-      resultMessage.value = '消息已发送，感谢联系！'
-      form.name = ''
-      form.email = ''
-      form.message = ''
-    }
+    await navigator.clipboard.writeText(text)
+    copied.value = true
+    setTimeout(() => { copied.value = false }, 2000)
   } catch {
-    resultError.value = true
-    resultMessage.value = '网络错误，请稍后重试'
-  } finally {
-    submitting.value = false
+    const ta = document.createElement('textarea')
+    ta.value = text
+    ta.style.position = 'fixed'
+    ta.style.opacity = '0'
+    document.body.appendChild(ta)
+    ta.select()
+    document.execCommand('copy')
+    document.body.removeChild(ta)
+    copied.value = true
+    setTimeout(() => { copied.value = false }, 2000)
   }
+}
+
+function handleSubmit() {
+  sending.value = true
+  setTimeout(() => {
+    sending.value = false
+    sent.value = true
+  }, 600)
 }
 </script>

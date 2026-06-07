@@ -21,7 +21,6 @@
           title="企业级外卖系统"
           stack="Spring Boot + Vue + 微信小程序 + Redis + WebSocket"
           overview="基于 Spring Boot 和 Vue 从零构建的完整 O2O 外卖平台，覆盖用户小程序点餐、商家管理后台、订单实时流转和数据统计的完整业务闭环。"
-          :architecture="project1Architecture"
           :highlights="project1Highlights"
           :results="project1Results"
           :links="[{ label: 'GitCode 仓库', url: 'https://gitcode.com/your-repo' }]"
@@ -68,36 +67,11 @@ const { activeSection } = useScrollSpy(sectionIds)
 useRevealOnScroll()
 
 const siteData = {
-  name: '李民',
+  name: '严凯',
   description: '专注于高性能 API 设计与系统架构。借助 AI 工具实现全栈交付，独立完成从需求到上线的完整产品闭环。',
-  email: 'limin@example.com',
+  email: '1436410010@qq.com',
   github: '',
 }
-
-const project1Architecture =
-`┌──────────────────────────────────────┐
-│          微信小程序（用户端）            │
-└────────────┬─────────────────────────┘
-             │ HTTPS
-┌────────────▼─────────────────────────┐
-│           Nginx 网关                  │
-└────────────┬─────────────────────────┘
-             │
-┌────────────▼─────────────────────────┐
-│         Spring Boot 服务层            │
-│  ┌──────────┐ ┌──────────┐          │
-│  │ 订单服务  │ │ 菜品服务  │ ...       │
-│  └──────────┘ └──────────┘          │
-│  ┌──────────┐ ┌──────────┐          │
-│  │ 支付服务  │ │ 数据统计  │          │
-│  └──────────┘ └──────────┘          │
-└────────────┬─────────────────────────┘
-             │
-     ┌───────┴───────┐
-     ▼               ▼
-┌─────────┐   ┌──────────┐
-│  MySQL  │   │  Redis   │
-└─────────┘   └──────────┘`
 
 const project1Highlights = [
   '使用 MyBatis 动态 SQL 适配复杂查询场景，简化 JDBC 操作并提高 SQL 可维护性',
