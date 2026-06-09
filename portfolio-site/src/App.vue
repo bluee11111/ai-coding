@@ -33,10 +33,27 @@
           tag="项目二"
           title="全栈作品集网站"
           stack="Vue 3 + Node.js + Express + SQLite + Tailwind CSS"
-          overview="展示个人工程能力和 AI 协作方法论的作品集网站。前端使用 Vue 3 + Tailwind CSS 构建响应式界面，后端提供联系表单 API 并持久化到 SQLite，部署在 Vercel + Railway。"
+          overview="展示个人工程能力和 AI 协作方法论的作品集网站。前端使用 Vue 3 + Tailwind CSS 构建响应式界面，后端提供联系表单 API 并持久化到 SQLite，通过 GitHub Actions 自动部署到 GitHub Pages。"
           :highlights="project2Highlights"
           :results="project2Results"
           :links="[{ label: '本站即项目本身', url: '#' }]"
+          :aiBuilt="true"
+        />
+
+        <!-- 项目三：番茄钟 -->
+        <ProjectDetail
+          id="project-3"
+          tag="项目三"
+          title="番茄钟计时器"
+          stack="HTML + CSS + Vanilla JS + GitHub Actions CI/CD"
+          overview="纯前端番茄钟计时器，零框架依赖，重点实践 GitHub Actions 自动化 CI/CD 部署流水线。push 到 main 分支后自动触发 lint 检查 → 构建压缩 → 部署到 GitHub Pages，全流程无需人工干预。"
+          :highlights="project3Highlights"
+          :results="project3Results"
+          :links="[
+            { label: 'GitHub 仓库', url: 'https://github.com/bluee11111/github-action-test' },
+            { label: '在线演示', url: 'https://bluee11111.github.io/github-action-test/' }
+          ]"
+          :bgGray="true"
           :aiBuilt="true"
         />
       </div>
@@ -62,7 +79,7 @@ import AiWorkflow from './components/AiWorkflow.vue'
 import ContactSection from './components/ContactSection.vue'
 import FooterSection from './components/FooterSection.vue'
 
-const sectionIds = ['hero', 'about', 'skills', 'project-1', 'project-2', 'ai-workflow', 'contact']
+const sectionIds = ['hero', 'about', 'skills', 'project-1', 'project-2', 'project-3', 'ai-workflow', 'contact']
 const { activeSection } = useScrollSpy(sectionIds)
 useRevealOnScroll()
 
@@ -100,7 +117,22 @@ const project2Highlights = [
 
 const project2Results = [
   '从零到部署上线，总耗时 &lt; 3 小时',
-  '首屏加载 &lt; 1 秒（纯静态 + Vercel CDN）',
+  '首屏加载 &lt; 1 秒（纯静态 + GitHub Pages CDN）',
   '本网站即是对"AI 辅助全栈开发"的最佳证明',
+]
+
+const project3Highlights = [
+  'GitHub Actions 双阶段 CI/CD 流水线：lint 检查 → npm ci → 构建压缩 → 部署 GitHub Pages，push 即自动触发',
+  '自定义 lint.js 质量关卡：检查 HTML 结构完整性（DOCTYPE、lang、charset、viewport），CSS/JS 引用完整性，不通过则阻塞部署',
+  '三步构建压缩：clean-css 压缩 CSS + terser 混淆 JS + html-minifier-terser 压缩 HTML，自动替换引用路径并生成 build-info.json 元数据',
+  '纯前端零框架：仅 HTML + CSS + Vanilla JS，使用 Web Audio API OscillatorNode 合成三段递增频率提示音，无任何外部音频文件',
+  'localStorage 持久化每日统计（番茄次数 + 累计专注分钟数），自动检测跨天重置，键值对序列化/反序列化',
+  '圆形 SVG 进度环 + CSS 自定义属性主题切换（专注红 / 休息绿），分段按钮模式选择，空格键快捷暂停',
+]
+
+const project3Results = [
+  'push 到 main 后 30 秒内自动上线，真正实现"提交即部署"',
+  '构建产物仅 ~9KB（源文件 ~14KB），压缩率 &gt; 40%',
+  '零外部资源依赖，Web Audio API 合成提示音，完全离线可用',
 ]
 </script>
